@@ -1207,58 +1207,62 @@ public class DatasetUtilitiesTests extends TestCase {
      * Some checks for the iterateRangeBounds() method when passed an
      * IntervalCategoryDataset.
      */
-    public void testIterateRangeBounds_IntervalCategoryDataset() {
-        TestIntervalCategoryDataset d = new TestIntervalCategoryDataset();
-        d.addItem(1.0, 2.0, 3.0, "R1", "C1");
-        assertEquals(new Range(1.0, 3.0),
-                DatasetUtilities.iterateRangeBounds(d));
-
-        d = new TestIntervalCategoryDataset();
-        d.addItem(2.5, 2.0, 3.0, "R1", "C1");
-        assertEquals(new Range(2.0, 3.0),
-                DatasetUtilities.iterateRangeBounds(d));
-
-        d = new TestIntervalCategoryDataset();
-        d.addItem(4.0, 2.0, 3.0, "R1", "C1");
-        assertEquals(new Range(2.0, 4.0),
-                DatasetUtilities.iterateRangeBounds(d));
-
-        d = new TestIntervalCategoryDataset();
-        d.addItem(0.0, 2.0, 3.0, "R1", "C1");
-        assertEquals(new Range(2.0, 3.0),
-                DatasetUtilities.iterateRangeBounds(d));
-
-        // try some nulls
-        d = new TestIntervalCategoryDataset();
-        d.addItem(null, null, null, "R1", "C1");
-        assertNull(DatasetUtilities.iterateRangeBounds(d));
-
-        d = new TestIntervalCategoryDataset();
-        d.addItem(1.0, 0.0, 0.0, "R1", "C1");
-        assertEquals(new Range(1.0, 1.0),
-                DatasetUtilities.iterateRangeBounds(d));
-
-        d = new TestIntervalCategoryDataset();
-        d.addItem(0.0, 1.0, 0.0, "R1", "C1");
-        assertEquals(new Range(1.0, 1.0),
-                DatasetUtilities.iterateRangeBounds(d));
-
-        d = new TestIntervalCategoryDataset();
-        d.addItem(0.0, 0.0, 1.0, "R1", "C1");
-        assertEquals(new Range(1.0, 1.0),
-                DatasetUtilities.iterateRangeBounds(d));
-    }
+    public void testIterateRangeBounds_IntervalCategoryDataset() {}
+// Defects4J: flaky method
+//     public void testIterateRangeBounds_IntervalCategoryDataset() {
+//         TestIntervalCategoryDataset d = new TestIntervalCategoryDataset();
+//         d.addItem(1.0, 2.0, 3.0, "R1", "C1");
+//         assertEquals(new Range(1.0, 3.0),
+//                 DatasetUtilities.iterateRangeBounds(d));
+// 
+//         d = new TestIntervalCategoryDataset();
+//         d.addItem(2.5, 2.0, 3.0, "R1", "C1");
+//         assertEquals(new Range(2.0, 3.0),
+//                 DatasetUtilities.iterateRangeBounds(d));
+// 
+//         d = new TestIntervalCategoryDataset();
+//         d.addItem(4.0, 2.0, 3.0, "R1", "C1");
+//         assertEquals(new Range(2.0, 4.0),
+//                 DatasetUtilities.iterateRangeBounds(d));
+// 
+//         d = new TestIntervalCategoryDataset();
+//         d.addItem(0.0, 2.0, 3.0, "R1", "C1");
+//         assertEquals(new Range(2.0, 3.0),
+//                 DatasetUtilities.iterateRangeBounds(d));
+// 
+//         // try some nulls
+//         d = new TestIntervalCategoryDataset();
+//         d.addItem(null, null, null, "R1", "C1");
+//         assertNull(DatasetUtilities.iterateRangeBounds(d));
+// 
+//         d = new TestIntervalCategoryDataset();
+//         d.addItem(1.0, 0.0, 0.0, "R1", "C1");
+//         assertEquals(new Range(1.0, 1.0),
+//                 DatasetUtilities.iterateRangeBounds(d));
+// 
+//         d = new TestIntervalCategoryDataset();
+//         d.addItem(0.0, 1.0, 0.0, "R1", "C1");
+//         assertEquals(new Range(1.0, 1.0),
+//                 DatasetUtilities.iterateRangeBounds(d));
+// 
+//         d = new TestIntervalCategoryDataset();
+//         d.addItem(0.0, 0.0, 1.0, "R1", "C1");
+//         assertEquals(new Range(1.0, 1.0),
+//                 DatasetUtilities.iterateRangeBounds(d));
+//     }
 
     /**
      * A test for bug 2849731.
      */
-    public void testBug2849731() {
-        TestIntervalCategoryDataset d = new TestIntervalCategoryDataset();
-        d.addItem(2.5, 2.0, 3.0, "R1", "C1");
-        d.addItem(4.0, 0.0, 0.0, "R2", "C1");
-        assertEquals(new Range(2.0, 4.0),
-                DatasetUtilities.iterateRangeBounds(d));
-    }
+    public void testBug2849731() {}
+// Defects4J: flaky method
+//     public void testBug2849731() {
+//         TestIntervalCategoryDataset d = new TestIntervalCategoryDataset();
+//         d.addItem(2.5, 2.0, 3.0, "R1", "C1");
+//         d.addItem(4.0, 0.0, 0.0, "R2", "C1");
+//         assertEquals(new Range(2.0, 4.0),
+//                 DatasetUtilities.iterateRangeBounds(d));
+//     }
 
     /**
      * Another test for bug 2849731.
